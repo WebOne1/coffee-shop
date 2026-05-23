@@ -39,7 +39,7 @@ export default function Home() {
     },
 
     text: {
-      sr: "Brown sugar i prirodni zaslađivači za pun ukus.",
+      sr: "Braon sugar i prirodni zaslađivači za pun ukus.",
       en: "Brown sugar and natural sweeteners.",
       de: "Brauner Zucker und natürliche Süßstoffe.",
       it: "Zucchero di canna e dolcificanti naturali.",
@@ -101,7 +101,7 @@ export default function Home() {
 coffeeText: "Premium zrna za savršen ukus i aromu.",
 
 sugar: "🍬 Šećer",
-sugarText: "Prirodni i brown sugar za savršen balans ukusa.",
+sugarText: "Prirodni i braon sugar za savršen balans ukusa.",
 
 chocolate: "🍫 Čokoladice",
 chocolateText: "Slatki dodatak koji savršeno ide uz kafu.",
@@ -304,7 +304,7 @@ translations[lang as keyof typeof translations];
         <div className="max-w-6xl mx-auto flex justify-between items-center">
 
           <h1 className="text-2xl font-bold text-[#c9a66b]">
-            ☕ CoffeeShop
+            ☕ AtomicBean
           </h1>
 
           <div className="flex gap-4 text-xs md:text-sm">
