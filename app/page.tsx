@@ -3,6 +3,10 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import { FaInstagram, FaFacebookF } from "react-icons/fa";
+import { MdEmail } from "react-icons/md";
+
+
 export default function Home() {
 
   const slides = [
@@ -299,29 +303,36 @@ translations[lang as keyof typeof translations];
     <main className="min-h-screen bg-[#0f0f0f] text-[#f5efe6]">
 
       {/* NAVBAR */}
-      <nav className="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-md z-50 px-8 py-4">
+      <nav className="fixed top-0 left-0 w-full bg-[#f5efe6]/10 backdrop-blur-md z-50 px-8 py-4">
 
         <div className="max-w-6xl mx-auto flex justify-between items-center">
 
-          <h1 className="text-2xl font-bold text-[#c9a66b]">
-            ☕ AtomicBean
-          </h1>
+          {/*<h1 className="text-2xl font-bold text-[#c9a66b] flex items-center gap-3">
+  <Image 
+    src="/images/logo2.png" 
+    alt="AtomicBean Logo" 
+    width={70} 
+    height={70} 
+    className="object-contain"
+  />
+    AtomicBean
+</h1> */}
 
-          <div className="flex gap-4 text-xs md:text-sm">
+          <div className="flex gap-8 md:gap-12 text-sm md:text-lg font-medium">
 
-            <a href="#" className="hover:text-[#c9a66b] transition">
+            <a href="#" className="hover:text-[#c9a66b] hover:scale-110 transition-all duration-300">
               {t.home}
             </a>
 
-            <a href="#products" className="hover:text-[#c9a66b] transition">
+            <a href="#products" className="hover:text-[#c9a66b] hover:scale-110 transition-all duration-300">
               {t.products}
             </a>
 
-            <a href="#about" className="hover:text-[#c9a66b] transition">
+            <a href="#about" className="hover:text-[#c9a66b] hover:scale-110 transition-all duration-300">
               {t.about}
             </a>
 
-            <a href="#contact" className="hover:text-[#c9a66b] transition">
+            <a href="#contact" className="hover:text-[#c9a66b] hover:scale-110 transition-all duration-300">
               {t.contact}
             </a>
 
@@ -329,58 +340,70 @@ translations[lang as keyof typeof translations];
 
           <div className="flex items-center gap-4">
 
-  <div className="flex items-center gap-2 bg-[#1f1f1f] border border-gray-700 rounded-full px-3 py-2">
+  <div className="flex items-center gap-4 bg-[#1f1f1f] border border-gray-700 rounded-full px-5 py-3">
 
   <button
     onClick={() => setLang("sr")}
-    className={`text-xl transition hover:scale-125 ${
-      lang === "sr" ? "scale-125" : "opacity-60"
-    }`}
+    className={`text-xl transition-all duration-200 hover:scale-125 ${
+lang==="sr"
+? "scale-125 text-[#c9a66b] opacity-100"
+: "opacity-40"
+}`}
   >
     🇷🇸
   </button>
 
   <button
     onClick={() => setLang("en")}
-    className={`text-xl transition hover:scale-125 ${
-      lang === "en" ? "scale-125" : "opacity-60"
-    }`}
+    className={`text-xl transition-all duration-200 hover:scale-125 ${
+lang==="en"
+? "scale-125 text-[#c9a66b] opacity-100"
+: "opacity-40"
+}`}
   >
     🇬🇧
   </button>
 
   <button
     onClick={() => setLang("de")}
-    className={`text-xl transition hover:scale-125 ${
-      lang === "de" ? "scale-125" : "opacity-60"
-    }`}
+    className={`text-xl transition-all duration-200 hover:scale-125 ${
+lang==="de"
+? "scale-125 text-[#c9a66b] opacity-100"
+: "opacity-40"
+}`}
   >
     🇩🇪
   </button>
 
   <button
     onClick={() => setLang("it")}
-    className={`text-xl transition hover:scale-125 ${
-      lang === "it" ? "scale-125" : "opacity-60"
-    }`}
+    className={`text-xl transition-all duration-200 hover:scale-125 ${
+lang==="it"
+? "scale-125 text-[#c9a66b] opacity-100"
+: "opacity-40"
+}`}
   >
     🇮🇹
   </button>
 
   <button
     onClick={() => setLang("es")}
-    className={`text-xl transition hover:scale-125 ${
-      lang === "es" ? "scale-125" : "opacity-60"
-    }`}
+    className={`text-xl transition-all duration-200 hover:scale-125 ${
+lang==="es"
+? "scale-125 text-[#c9a66b] opacity-100"
+: "opacity-40"
+}`}
   >
     🇪🇸
   </button>
 
   <button
     onClick={() => setLang("fr")}
-    className={`text-xl transition hover:scale-125 ${
-      lang === "fr" ? "scale-125" : "opacity-60"
-    }`}
+    className={`text-xl transition-all duration-200 hover:scale-125 ${
+lang==="fr"
+? "scale-125 text-[#c9a66b] opacity-100"
+: "opacity-40"
+}`}
   >
     🇫🇷
   </button>
@@ -399,7 +422,7 @@ translations[lang as keyof typeof translations];
 
 
      {/* PREMIUM BANNER */}
-<section className="relative mt-20 w-full h-[30vh] sm:h-[38vh] md:h-[45vh] overflow-hidden">
+<section className="relative mt-20 w-full min-h-[420px] sm:min-h-[500px] md:h-[45vh] overflow-hidden">
 
   {/* SLIKE SA MEKIM PRELAZOM */}
   {slides.map((slide, i) => (
@@ -421,40 +444,54 @@ translations[lang as keyof typeof translations];
   ))}
 
   {/* overlay */}
-  <div className="absolute inset-0 bg-black/55"></div>
+  <div className="absolute inset-0 bg-black/35"></div>
 
   {/* gradient */}
   <div className="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent"></div>
 
+  {/* NOVO: Dodatni gradijent samo za gornju ivicu */}
+<div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-transparent h-32"></div>
+
 
   {/* TEKST SA ISTIM PRELAZOM */}
-  <div className="absolute inset-0 flex items-center">
+<div className="absolute inset-0 flex items-center py-10">
 
-    {slides.map((slide, i) => (
+  {slides.map((slide, i) => (
 
-      <div
-        key={i}
-        className={`
-          absolute
-          px-8 md:px-20
-          max-w-2xl
-          z-10
-          transition-all
-          duration-[2500ms]
-          ease-in-out
-          ${
-  current === i
-    ? "opacity-100"
-    : "opacity-0"
-}
-        `}
-      >
+    <div
+      key={i}
+      className={`
+        absolute
+        px-8 md:px-20
+        max-w-6xl
+        w-full
+        transition-all
+        duration-[2500ms]
+        ease-in-out
+        flex flex-col md:flex-row items-center gap-8 md:gap-16
+        ${current === i ? "opacity-100" : "opacity-0 pointer-events-none"}
+      `}
+    >
+
+      {/* LEVA STRANA: Veliki logo na baneru */}
+      <div className="flex-shrink-0 w-[150px] h-[150px] sm:w-[250px] sm:h-[250px] md:w-[300px] md:h-[300px] relative">
+        <Image
+          src="/images/logo.png"
+          alt="AtomicBean Premium Logo"
+          fill
+          className="object-contain"
+          priority
+        />
+      </div>
+
+      {/* DESNA STRANA: Tekst i dugmići */}
+      <div className="flex-1 text-center md:text-left">
 
         <p className="text-[#c9a66b] uppercase tracking-[6px] text-xs mb-3">
           {t.premium}
         </p>
 
-        <h2 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight whitespace-nowrap min-h-[80px] md:min-h-[120px] flex items-center">
+        <h2 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight min-h-[80px] md:min-h-[120px] flex items-center">
           {slide.title[lang as keyof typeof slide.title]}
         </h2>
 
@@ -462,7 +499,7 @@ translations[lang as keyof typeof translations];
           {slide.text[lang as keyof typeof slide.text]}
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 mt-8">
+        <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center md:justify-start">
 
           <button className="bg-[#c9a66b] text-black px-8 py-4 rounded-full font-bold hover:scale-105 transition">
             {t.buy}
@@ -485,9 +522,11 @@ translations[lang as keyof typeof translations];
 
       </div>
 
-    ))}
+    </div>
 
-  </div>
+  ))}
+
+</div>
 
   {/* indikator */}
   <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-20">
@@ -552,13 +591,14 @@ translations[lang as keyof typeof translations];
 
           <div className="bg-[#1a1a1a] p-6 rounded-2xl hover:scale-105 transition">
 
-            <Image
-              src="/images/coffee.jpg"
-              width={400}
-              height={300}
-              className="rounded-xl mb-4"
-              alt="coffee"
-            />
+            <div className="relative aspect-[3/4] w-full mb-4 overflow-hidden rounded-xl">
+  <Image
+    src="/images/coffee.jpg"
+    fill
+    alt="coffee"
+    className="object-cover"
+  />
+</div>
 
             <h3 className="text-xl font-semibold">
               ☕ {t.coffee}
@@ -573,13 +613,14 @@ translations[lang as keyof typeof translations];
 
           <div className="bg-[#1a1a1a] p-6 rounded-2xl hover:scale-105 transition">
 
-            <Image
-              src="/images/sugar.jpg"
-              width={400}
-              height={300}
-              className="rounded-xl mb-4"
-              alt="sugar"
-            />
+            <div className="relative aspect-[3/4] w-full mb-4 overflow-hidden rounded-xl">
+  <Image
+    src="/images/sugar.jpg"
+    fill
+    alt="sugar"
+    className="object-cover"
+  />
+</div>
 
             <h3 className="text-xl font-semibold">
               🍬 {t.sugar}  
@@ -594,13 +635,14 @@ translations[lang as keyof typeof translations];
 
           <div className="bg-[#161616] p-6 rounded-2xl hover:scale-105 transition">
 
-            <Image
-              src="/images/chocco.jpg"
-              width={400}
-              height={300}
-              alt="chocolate"
-              className="rounded-xl mb-4"
-            />
+            <div className="relative aspect-[3/4] w-full mb-4 overflow-hidden rounded-xl">
+  <Image
+    src="/images/chocco.jpg"
+    fill
+    alt="chocco"
+    className="object-cover"
+  />
+</div>
 
             <h3 className="text-xl font-semibold">
               🍫 {t.chocolate}
@@ -624,11 +666,24 @@ translations[lang as keyof typeof translations];
           {t.why}
         </h2>
 
-        <div className="text-gray-300 space-y-2">
-          <p>{t.q1}</p>
-<p>{t.q2}</p>
-<p>{t.q3}</p>
-        </div>
+        <div className="space-y-4 text-lg md:text-2xl font-medium">
+
+  <p className="flex items-center justify-center gap-3">
+    <span className="text-[#39ff14] text-2xl">✔</span>
+    {t.q1.replace("✔", "")}
+  </p>
+
+  <p className="flex items-center justify-center gap-3">
+    <span className="text-[#39ff14] text-2xl">✔</span>
+    {t.q2.replace("✔", "")}
+  </p>
+
+  <p className="flex items-center justify-center gap-3">
+    <span className="text-[#39ff14] text-2xl">✔</span>
+    {t.q3.replace("✔", "")}
+  </p>
+
+</div>
 
       </section>
 
@@ -658,9 +713,106 @@ translations[lang as keyof typeof translations];
 
       </section>
 
-      <footer className="py-10 text-center text-gray-500">
-        {t.footer}
-      </footer>
+      <footer className="bg-[#f5efe6]/10 mt-20 py-14 px-6">
+
+  <div className="max-w-6xl mx-auto">
+
+    <div className="grid md:grid-cols-3 gap-10 items-start">
+
+      {/* LEVO */}
+      <div>
+
+        <h3 className="text-[#c9a66b] text-2xl font-bold mb-5">
+          AtomicBean D.O.O.
+        </h3>
+
+        <div className="space-y-3 text-[#d8c6b0]">
+
+          <p>
+            📍 Bulevar Oslobođenja 12,
+            Novi Sad, Srbija
+          </p>
+
+          <p>
+            PIB: 123456789
+          </p>
+
+          <p>
+            ☎ +381 60 1234567
+          </p>
+
+        </div>
+
+      </div>
+
+
+      {/* SREDINA */}
+      <div className="flex flex-col items-center justify-center h-full">
+
+        <h3 className="text-1xl font-normal text-[#424242]">
+          
+        </h3>
+
+        <p className="text-gray-500 mt-2">
+          roVad team @ 2026
+        </p>
+
+      </div>
+
+
+      {/* DESNO */}
+<div className="flex justify-center md:justify-end items-center gap-8 h-full">
+
+  <a
+    href="https://instagram.com/tvojprofil"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="
+      text-white/80
+      text-4xl
+      hover:text-[#c9a66b]
+      hover:scale-125
+      transition-all duration-300
+    "
+  >
+    <FaInstagram />
+  </a>
+
+  <a
+    href="https://facebook.com/tvojprofil"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="
+      text-white/80
+      text-4xl
+      hover:text-[#c9a66b]
+      hover:scale-125
+      transition-all duration-300
+    "
+  >
+    <FaFacebookF />
+  </a>
+
+  <a
+    href="mailto:info@atomicbean.rs"
+    className="
+      text-white/80
+      text-4xl
+      hover:text-[#c9a66b]
+      hover:scale-125
+      transition-all duration-300
+    "
+  >
+    <MdEmail />
+  </a>
+
+</div>
+
+    </div>
+
+  </div>
+
+</footer> 
 
     </main>
   );
